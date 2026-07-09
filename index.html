@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyCAD - Editor de Desenho T&eacutecnico 2D</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/theme-light.css">
+  <link rel="stylesheet" href="css/components/menu-bar.css">
+  <link rel="stylesheet" href="css/components/toolbar.css">
+  <link rel="stylesheet" href="css/components/canvas.css">
+  <link rel="stylesheet" href="css/components/sidebar.css">
+  <link rel="stylesheet" href="css/components/dimension-labels.css">
+</head>
+<body>
+  <!-- Menu Bar -->
+  <div id="menu-bar" class="menu-bar">
+    <div class="menu-item">
+      <span class="menu-title">Arquivo</span>
+      <div class="menu-dropdown">
+        <div class="menu-entry" data-action="new"><span>Novo</span><span class="menu-shortcut">Ctrl+N</span></div>
+        <div class="menu-entry" data-action="open"><span>Abrir</span><span class="menu-shortcut">Ctrl+O</span></div>
+        <div class="menu-separator"></div>
+        <div class="menu-entry" data-action="save"><span>Salvar</span><span class="menu-shortcut">Ctrl+S</span></div>
+        <div class="menu-entry" data-action="save-as"><span>Salvar Como</span><span class="menu-shortcut">Ctrl+Shift+S</span></div>
+        <div class="menu-separator"></div>
+        <div class="menu-entry" data-action="import-dxf"><span>Importar DXF</span></div>
+        <div class="menu-separator"></div>
+        <div class="menu-entry" data-action="export-svg"><span>Exportar SVG</span></div>
+        <div class="menu-entry" data-action="export-png"><span>Exportar PNG</span></div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-title">Editar</span>
+      <div class="menu-dropdown">
+        <div class="menu-entry" data-action="undo"><span>Desfazer</span><span class="menu-shortcut">Ctrl+Z</span></div>
+        <div class="menu-entry" data-action="redo"><span>Refazer</span><span class="menu-shortcut">Ctrl+Y</span></div>
+        <div class="menu-separator"></div>
+        <div class="menu-entry" data-action="cut"><span>Cortar</span><span class="menu-shortcut">Ctrl+X</span></div>
+        <div class="menu-entry" data-action="copy"><span>Copiar</span><span class="menu-shortcut">Ctrl+C</span></div>
+        <div class="menu-entry" data-action="paste"><span>Colar</span><span class="menu-shortcut">Ctrl+V</span></div>
+        <div class="menu-separator"></div>
+        <div class="menu-entry" data-action="delete"><span>Excluir</span><span class="menu-shortcut">Delete</span></div>
+        <div class="menu-entry" data-action="select-all"><span>Selecionar Tudo</span><span class="menu-shortcut">Ctrl+A</span></div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-title">Visualizar</span>
+      <div class="menu-dropdown">
+        <div class="menu-entry" data-action="zoom-in"><span>Zoom Entrar</span><span class="menu-shortcut">+</span></div>
+        <div class="menu-entry" data-action="zoom-out"><span>Zoom Sair</span><span class="menu-shortcut">-</span></div>
+        <div class="menu-entry" data-action="zoom-extents"><span>Ajustar à Tela</span><span class="menu-shortcut">Ctrl+0</span></div>
+        <div class="menu-separator"></div>
+        <div class="menu-entry toggle" data-action="toggle-grid"><span>Grade</span><span class="menu-check">✓ F7</span></div>
+        <div class="menu-entry toggle" data-action="toggle-grid-snap"><span>Snap à Grade</span><span class="menu-check"> </span></div>
+        <div class="menu-separator"></div>
+        <div class="menu-entry" data-action="toggle-theme"><span>Alternar Tema</span><span class="menu-shortcut">Ctrl+T</span></div>
+        <div class="menu-entry" data-action="fullscreen"><span>Tela Cheia</span><span class="menu-shortcut">F11</span></div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-title">Desenhar</span>
+      <div class="menu-dropdown">
+        <div class="menu-entry" data-action="tool-line"><span>Linha</span><span class="menu-shortcut">L</span></div>
+        <div class="menu-entry" data-action="tool-polyline"><span>Polilinha</span><span class="menu-shortcut">P</span></div>
+        <div class="menu-entry" data-action="tool-rectangle"><span>Retângulo</span><span class="menu-shortcut">R</span></div>
+        <div class="menu-entry" data-action="tool-circle"><span>Círculo</span><span class="menu-shortcut">C</span></div>
+        <div class="menu-entry" data-action="tool-arc"><span>Arco</span><span class="menu-shortcut">A</span></div>
+        <div class="menu-entry" data-action="tool-polygon"><span>Polígono</span><span class="menu-shortcut">G</span></div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-title">Modificar</span>
+      <div class="menu-dropdown">
+        <div class="menu-entry" data-action="tool-move"><span>Mover</span><span class="menu-shortcut">M</span></div>
+        <div class="menu-entry" data-action="tool-copy"><span>Copiar Objeto</span></div>
+        <div class="menu-entry" data-action="tool-rotate"><span>Rotacionar</span><span class="menu-shortcut">RO</span></div>
+        <div class="menu-entry" data-action="tool-scale"><span>Escalar</span><span class="menu-shortcut">SC</span></div>
+        <div class="menu-entry" data-action="tool-mirror"><span>Espelhar</span></div>
+        <div class="menu-separator"></div>
+        <div class="menu-entry" data-action="tool-trim"><span>Recortar</span></div>
+        <div class="menu-entry" data-action="tool-extend"><span>Estender</span></div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-title">Anotar</span>
+      <div class="menu-dropdown">
+        <div class="menu-entry" data-action="dim-horizontal"><span>Cota Horizontal</span><span class="menu-shortcut">DH</span></div>
+        <div class="menu-entry" data-action="dim-vertical"><span>Cota Vertical</span><span class="menu-shortcut">DV</span></div>
+        <div class="menu-entry" data-action="dim-aligned"><span>Cota Alinhada</span><span class="menu-shortcut">DA</span></div>
+        <div class="menu-entry" data-action="dim-angular"><span>Cota Angular</span><span class="menu-shortcut">DG</span></div>
+        <div class="menu-separator"></div>
+        <div class="menu-entry" data-action="tool-text"><span>Texto</span><span class="menu-shortcut">T</span></div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-title">Janelas</span>
+      <div class="menu-dropdown">
+        <div class="menu-entry toggle" data-action="toggle-properties"><span>Painel de Propriedades</span><span class="menu-check">✓ Ctrl+1</span></div>
+        <div class="menu-entry toggle" data-action="toggle-layers"><span>Painel de Camadas</span><span class="menu-check"> </span></div>
+        <div class="menu-entry toggle" data-action="toggle-commandline"><span>Linha de Comando</span><span class="menu-check">✓ Ctrl+9</span></div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <span class="menu-title">Ajuda</span>
+      <div class="menu-dropdown">
+        <div class="menu-entry" data-action="shortcuts"><span>Atalhos de Teclado</span></div>
+        <div class="menu-entry" data-action="about"><span>Sobre</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div id="toolbar" class="toolbar">
+    <div class="toolbar-group" title="Seleção">
+      <button class="tool-btn active" data-tool="select" title="Selecionar (V)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 4l7 18 3-7 7-3z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div class="toolbar-group" title="Desenho">
+      <button class="tool-btn" data-tool="line" title="Linha (L)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="polyline" title="Polilinha (P)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><polyline points="4,20 8,8 16,16 20,4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="rectangle" title="Retângulo (R)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="6" width="18" height="12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="circle" title="Círculo (C)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="arc" title="Arco (A)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 20 A 12 12 0 0 1 20 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="polygon" title="Polígono (G)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><polygon points="12,3 20,9 18,19 6,19 4,9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div class="toolbar-group" title="Modificação">
+      <button class="tool-btn" data-tool="move" title="Mover (M)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2l4 4h-3v5h5v-4l4 4-4 4v-4h-5v5h4l-4 4-4-4h4v-5h-5v4l-4-4 4-4v4h5v-5h-4z" fill="currentColor"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="rotate" title="Rotacionar (RO)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12a8 8 0 1 1 2 5.7" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="2,8 2,16 10,12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="mirror" title="Espelhar">
+        <svg viewBox="0 0 24 24" width="20" height="20"><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3"/><polygon points="3,8 7,12 3,16" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="21,8 17,12 21,16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+    <div class="toolbar-group" title="Cotas">
+      <button class="tool-btn" data-tool="dim-horizontal" title="Cota Horizontal (DH)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.5"/><polyline points="4,9 4,15" stroke="currentColor" stroke-width="1"/><polyline points="20,9 20,15" stroke="currentColor" stroke-width="1"/><line x1="8" y1="6" x2="8" y2="18" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,2"/><line x1="16" y1="6" x2="16" y2="18" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,2"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="dim-vertical" title="Cota Vertical (DV)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" stroke-width="1.5"/><polyline points="9,4 15,4" stroke="currentColor" stroke-width="1"/><polyline points="9,20 15,20" stroke="currentColor" stroke-width="1"/><line x1="6" y1="8" x2="18" y2="8" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,2"/><line x1="6" y1="16" x2="18" y2="16" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,2"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="dim-aligned" title="Cota Alinhada (DA)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><line x1="6" y1="18" x2="18" y2="6" stroke="currentColor" stroke-width="1.5"/><polyline points="6,15 9,18" stroke="currentColor" stroke-width="1"/><polyline points="18,9 15,6" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+    </div>
+    <div class="toolbar-group" title="Navegação">
+      <button class="tool-btn" data-tool="zoom" title="Zoom">
+        <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15" y1="15" x2="22" y2="22" stroke="currentColor" stroke-width="2"/><line x1="7" y1="10" x2="13" y2="10" stroke="currentColor" stroke-width="2"/><line x1="10" y1="7" x2="10" y2="13" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="pan" title="Pan (Arrastar)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div class="toolbar-group" title="Ferramenta Texto">
+      <button class="tool-btn" data-tool="text" title="Texto (T)">
+        <svg viewBox="0 0 24 24" width="20" height="20"><polyline points="6,4 18,4" stroke="currentColor" stroke-width="2"/><polyline points="12,4 12,20" stroke="currentColor" stroke-width="2"/><polyline points="8,20 16,20" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div id="main-area" class="main-area">
+    <!-- Canvas Container -->
+    <div id="canvas-container" class="canvas-container">
+      <canvas id="cad-canvas"></canvas>
+      <!-- Crosshair overlay -->
+      <div id="crosshair-h" class="crosshair crosshair-h"></div>
+      <div id="crosshair-v" class="crosshair crosshair-v"></div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div id="sidebar-right" class="sidebar sidebar-right">
+      <!-- Properties Panel -->
+      <div id="properties-panel" class="panel">
+        <div class="panel-header">Propriedades</div>
+        <div class="panel-content" id="properties-content">
+          <div class="empty-state">Selecione um objeto para ver suas propriedades</div>
+        </div>
+      </div>
+
+      <!-- Layers Panel -->
+      <div id="layers-panel" class="panel">
+        <div class="panel-header">
+          Camadas
+          <button id="add-layer-btn" title="Adicionar camada">+</button>
+        </div>
+        <div class="panel-content" id="layers-content">
+          <div class="layer-list" id="layer-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Line -->
+  <div id="command-line-container" class="command-line-container">
+    <div id="command-history" class="command-history"></div>
+    <div class="command-input-row">
+      <span class="command-prompt">Comando: </span>
+      <input type="text" id="command-input" class="command-input" autocomplete="off" spellcheck="false" placeholder="Digite um comando...">
+    </div>
+  </div>
+
+  <!-- Status Bar -->
+  <div id="status-bar" class="status-bar">
+    <div class="status-left">
+      <span id="status-tool" class="status-item">Seleção</span>
+      <span class="status-separator">|</span>
+      <span id="status-coords" class="status-item">X: 0.00  Y: 0.00</span>
+      <span class="status-separator">|</span>
+      <span id="status-delta" class="status-item">Dist: 0.00  Âng: 0.00°</span>
+    </div>
+    <div class="status-right">
+      <button class="status-toggle" id="snap-toggle" title="OSNAP (F3)">OSNAP</button>
+      <button class="status-toggle active" id="grid-toggle" title="Grade (F7)">GRADE</button>
+      <button class="status-toggle" id="ortho-toggle" title="Ortho (F8)">ORTHO</button>
+      <span class="status-separator">|</span>
+      <span id="status-zoom" class="status-item">100%</span>
+    </div>
+  </div>
+
+  <!-- Hidden file input for opening files -->
+  <input type="file" id="file-input" accept=".json,.dxf" style="display:none">
+
+  <!-- Scripts -->
+  <!-- Utils -->
+  <script src="js/utils/math.js"></script>
+  <script src="js/utils/color.js"></script>
+  <script src="js/utils/storage.js"></script>
+  <!-- Core -->
+  <script src="js/core/coordinate-system.js"></script>
+  <script src="js/core/scene-graph.js"></script>
+  <script src="js/core/engine.js"></script>
+  <!-- Features -->
+  <script src="js/features/undo-redo.js"></script>
+  <script src="js/features/zoom-pan.js"></script>
+  <script src="js/features/grid.js"></script>
+  <script src="js/features/osnap.js"></script>
+  <script src="js/features/autocomplete.js"></script>
+  <script src="js/features/dimensioning.js"></script>
+  <!-- Tools -->
+  <script src="js/tools/tool-base.js"></script>
+  <script src="js/tools/selection-tool.js"></script>
+  <script src="js/tools/line-tool.js"></script>
+  <script src="js/tools/polyline-tool.js"></script>
+  <script src="js/tools/circle-tool.js"></script>
+  <script src="js/tools/rectangle-tool.js"></script>
+  <script src="js/tools/arc-tool.js"></script>
+  <script src="js/tools/polygon-tool.js"></script>
+  <script src="js/tools/text-tool.js"></script>
+  <script src="js/tools/modify-tools.js"></script>
+  <!-- UI -->
+  <script src="js/ui/menu-bar.js"></script>
+  <script src="js/ui/toolbar.js"></script>
+  <script src="js/ui/command-line.js"></script>
+  <script src="js/ui/status-bar.js"></script>
+  <script src="js/ui/properties-panel.js"></script>
+  <script src="js/ui/theme-toggle.js"></script>
+  <!-- IO -->
+  <script src="js/io/save-load.js"></script>
+  <script src="js/io/export-svg.js"></script>
+  <script src="js/io/export-png.js"></script>
+  <script src="js/io/import-dxf.js"></script>
+  <!-- Main -->
+  <script src="js/main.js"></script>
+</body>
+</html>

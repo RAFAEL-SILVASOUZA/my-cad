@@ -1,0 +1,36 @@
+/* ===== Dark Theme (default) ===== */
+:root,
+:root[data-theme="dark"] {
+  --bg-primary: #1E1E1E;
+  --bg-secondary: #2B2B2B;
+  --bg-tertiary: #3C3C3C;
+  --border-color: #555555;
+  --text-primary: #E0E0E0;
+  --text-secondary: #AAAAAA;
+  --accent-color: #4DA6FF;
+  --hover-bg: #444444;
+  --active-bg: #505050;
+  --canvas-bg: #2B2B2B;
+  --grid-color: #3A3A3A;
+  --object-color: #FFFFFF;
+  --selection-color: #4DA6FF;
+  --dimension-color: #FF6666;
+  --ghost-color: #888888;
+  --snap-color: #00FF00;
+  --menu-hover: #37373D;
+  --scrollbar-thumb: #555555;
+  --scrollbar-thumb-hover: #666666;
+  --input-bg: #3C3C3C;
+  --input-border: #555555;
+  --panel-header-bg: #333333;
+  --success-color: #4CAF50;
+  --warning-color: #FF9800;
+  --danger-color: #F44336;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

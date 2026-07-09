@@ -1,0 +1,78 @@
+/* ===== Menu Bar ===== */
+.menu-bar {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  user-select: none;
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu-title {
+  display: inline-block;
+  padding: 6px 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.menu-title:hover {
+  background: var(--hover-bg);
+}
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: 2px 4px 12px rgba(0,0,0,0.3);
+  z-index: 1000;
+  padding: 4px 0;
+}
+
+.menu-item:hover .menu-dropdown,
+.menu-item.open .menu-dropdown {
+  display: block;
+}
+
+.menu-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 24px 6px 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.menu-entry:hover {
+  background: var(--menu-hover);
+}
+
+.menu-entry.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.menu-shortcut {
+  color: var(--text-secondary);
+  margin-left: 24px;
+  font-size: 12px;
+}
+
+.menu-check {
+  margin-left: 24px;
+  min-width: 20px;
+  text-align: right;
+  color: var(--accent-color);
+}
+
+.menu-separator {
+  height: 1px;
+  background: var(--border-color);
+  margin: 4px 0;
+}

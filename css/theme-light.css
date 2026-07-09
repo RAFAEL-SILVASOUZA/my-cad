@@ -1,0 +1,35 @@
+/* ===== Light Theme ===== */
+:root[data-theme="light"] {
+  --bg-primary: #F5F5F5;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #E8E8E8;
+  --border-color: #DDDDDD;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --accent-color: #0066FF;
+  --hover-bg: #E8E8E8;
+  --active-bg: #D0D0D0;
+  --canvas-bg: #FFFFFF;
+  --grid-color: #E0E0E0;
+  --object-color: #000000;
+  --selection-color: #0066FF;
+  --dimension-color: #CC0000;
+  --ghost-color: #999999;
+  --snap-color: #00AA00;
+  --menu-hover: #E5F3FF;
+  --scrollbar-thumb: #CCCCCC;
+  --scrollbar-thumb-hover: #BBBBBB;
+  --input-bg: #FFFFFF;
+  --input-border: #CCCCCC;
+  --panel-header-bg: #EEEEEE;
+  --success-color: #4CAF50;
+  --warning-color: #FF9800;
+  --danger-color: #F44336;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

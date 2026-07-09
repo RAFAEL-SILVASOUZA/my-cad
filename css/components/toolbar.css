@@ -1,0 +1,47 @@
+/* ===== Toolbar ===== */
+.toolbar {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px;
+  border-right: 1px solid var(--border-color);
+}
+
+.toolbar-group:last-child {
+  border-right: none;
+}
+
+.tool-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-btn:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-color);
+}
+
+.tool-btn.active {
+  background: var(--active-bg);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.tool-btn svg {
+  pointer-events: none;
+}
